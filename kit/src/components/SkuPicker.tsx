@@ -14,7 +14,7 @@ export function SkuPicker({
       {skus.map((sku) => (
         <view
           key={sku.size}
-          accessibility-role="button"
+          accessibility-element={true} accessibility-traits="button"
           accessibility-label={sku.stock ? sku.size : `${sku.size}, sold out`}
           className={`choice ${selected === sku.size ? 'active' : ''} ${sku.stock ? '' : 'disabled'}`}
           bindtap={() => {

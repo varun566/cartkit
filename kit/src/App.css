@@ -10,6 +10,13 @@ text {
   font-family: 'DM Sans', sans-serif;
 }
 .app {
+  --paper: #f8f6ef;
+  --ink: #202d33;
+  --rust: #a33c29;
+  --muted: #596367;
+  --line: #d9d6cb;
+  --wash: #edeae1;
+  --gutter: 16px;
   width: 100%;
   height: 100vh;
   display: flex;
@@ -31,7 +38,10 @@ text {
 }
 .nav {
   height: 64px;
-  padding: 0 var(--gutter);
+  padding-top: 0;
+  padding-bottom: 0;
+  padding-left: var(--gutter);
+  padding-right: var(--gutter);
   justify-content: space-between;
   border-bottom: 1px solid var(--line);
 }
@@ -118,7 +128,10 @@ text {
   margin-top: 12px;
 }
 .collection {
-  padding: 22px var(--gutter) 8px;
+  padding-top: 22px;
+  padding-bottom: 8px;
+  padding-left: var(--gutter);
+  padding-right: var(--gutter);
 }
 .sectionLine {
   justify-content: space-between;
@@ -244,7 +257,10 @@ text {
   width: 100%;
   max-width: 640px;
   align-self: center;
-  padding: 8px var(--gutter) 32px;
+  padding-top: 8px;
+  padding-bottom: 32px;
+  padding-left: var(--gutter);
+  padding-right: var(--gutter);
 }
 .linkButton {
   padding: 10px 0;

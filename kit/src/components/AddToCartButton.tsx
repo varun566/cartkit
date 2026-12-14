@@ -12,7 +12,7 @@ export function AddToCartButton({
   return (
     <view
       className={`primary ${available ? '' : 'disabled'}`}
-      accessibility-role="button"
+      accessibility-element={true} accessibility-traits="button"
       bindtap={() => {
         if (available) onAdd()
       }}

@@ -1,4 +1,4 @@
-import type { Product } from '../../../shared/commerce'
+import { originalPrice, type Product } from '../../../shared/commerce'
 import { apiUrl } from '../config'
 import { DiscountBadge } from './DiscountBadge'
 import { PriceTag } from './PriceTag'
@@ -10,23 +10,26 @@ export function ProductCard({
   product: Product
   onOpen: (p: Product) => void
 }) {
-  const cents = product.skus[0]!.priceCents
+  const featured = product.skus.find((sku) => sku.stock > 0) ?? product.skus[0]!
+  const cents = featured.priceCents
+  const original = originalPrice(product, featured)
   return (
     <view
       className="card"
-      accessibility-role="button"
+      accessibility-element={true} accessibility-traits="button"
       accessibility-label={`View ${product.title}, edition ${product.edition}`}
       bindtap={() => onOpen(product)}
     >
       <view className="mat">
         <image className="printImage" mode="aspectFit" src={apiUrl + product.imagePath} />
-        <DiscountBadge cents={cents} wasCents={product.wasCents} />
+        <DiscountBadge cents={cents} wasCents={original} />
       </view>
       <text className="artist">
         {product.artist} · Ed. {product.edition}
       </text>
       <text className="cardTitle">{product.title}</text>
-      <PriceTag cents={cents} wasCents={product.wasCents} />
+      <text className="meta">{featured.size} print</text>
+      <PriceTag cents={cents} wasCents={original} />
       {product.skus.every((sku) => sku.stock === 0) && <text className="muted">Sold out</text>}
     </view>
   )

@@ -75,13 +75,13 @@ export function Catalog({
         <view className="collection">
           <view className="row sectionLine">
             <text className="sectionTitle">The catalogue</text>
-            <text className="meta">{total ? total.toLocaleString('en-US') + ' editions' : ''}</text>
+            <text className="meta">{total ? String(total).replace(/\B(?=(\d{3})+(?!\d))/g, ',') + ' editions' : ''}</text>
           </view>
           <view className="row filters">
             {categories.map(([label, value]) => (
               <view
                 key={label}
-                accessibility-role="button"
+                accessibility-element={true} accessibility-traits="button"
                 className={`filter ${category === value ? 'active' : ''}`}
                 bindtap={() => onCategory(value)}
               >

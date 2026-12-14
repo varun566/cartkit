@@ -3,7 +3,6 @@ import type { Product } from '../../shared/commerce'
 import { Bag, type Line } from './Bag'
 import { Catalog } from './Catalog'
 import { PrintDetail } from './PrintDetail'
-import { themeStyle } from './tokens'
 import './App.css'
 
 export function App() {
@@ -30,12 +29,12 @@ export function App() {
     setPage('bag')
   }
   return (
-    <view className="app" style={themeStyle}>
+    <view className="app">
       <view className="shell">
         <view className="nav row">
           <view
             className="row brand"
-            accessibility-role="button"
+            accessibility-element={true} accessibility-traits="button"
             accessibility-label="CartKit catalogue"
             bindtap={back}
           >
@@ -45,7 +44,7 @@ export function App() {
             <text className="wordmark">CartKit</text>
             <text className="imprint">PRINT ROOM</text>
           </view>
-          <view className="bagButton" accessibility-role="button" bindtap={() => setPage('bag')}>
+          <view className="bagButton" accessibility-element={true} accessibility-traits="button" bindtap={() => setPage('bag')}>
             <text className="regular">Bag ({count})</text>
           </view>
         </view>

@@ -11,7 +11,7 @@ export function QuantityStepper({
     <view className="row stepper">
       <view
         className={`step ${value <= 1 ? 'disabled' : ''}`}
-        accessibility-role="button"
+        accessibility-element={true} accessibility-traits="button"
         accessibility-label="Decrease quantity"
         bindtap={() => {
           if (value > 1) onChange(value - 1)
@@ -22,7 +22,7 @@ export function QuantityStepper({
       <text className="count">{value}</text>
       <view
         className={`step ${value >= max ? 'disabled' : ''}`}
-        accessibility-role="button"
+        accessibility-element={true} accessibility-traits="button"
         accessibility-label="Increase quantity"
         bindtap={() => {
           if (value < max) onChange(value + 1)

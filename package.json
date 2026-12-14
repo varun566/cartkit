@@ -12,7 +12,10 @@
     "build": "npm run build -w kit && npm run build -w web-host",
     "test": "npm test -w api && npm test -w kit",
     "typecheck": "tsc -p kit/src && tsc -p api && tsc -p web-host",
-    "test:e2e": "playwright test"
+    "test:e2e": "playwright test",
+    "explorer:ios": "CARTKIT_TARGET=ios npm run dev -w kit -- --environment lynx",
+    "explorer:android": "CARTKIT_TARGET=android npm run dev -w kit -- --environment lynx",
+    "explorer:phone": "CARTKIT_TARGET=phone npm run dev -w kit -- --environment lynx"
   },
   "engines": {
     "node": ">=24.0.0"

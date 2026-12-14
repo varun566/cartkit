@@ -1,5 +1,5 @@
 import { useState } from '@lynx-js/react'
-import type { Product } from '../../shared/commerce'
+import { originalPrice, type Product } from '../../shared/commerce'
 import type { Line } from './Bag'
 import { apiUrl } from './config'
 import { PriceTag } from './components/PriceTag'
@@ -30,7 +30,7 @@ export function PrintDetail({
   return (
     <scroll-view className="feed" scroll-orientation="vertical">
       <view className="panel">
-        <view accessibility-role="button" className="linkButton" bindtap={onBack}>
+        <view accessibility-element={true} accessibility-traits="button" className="linkButton" bindtap={onBack}>
           <text className="link">← Catalogue</text>
         </view>
         <view className="detailMat">
@@ -43,7 +43,7 @@ export function PrintDetail({
         <text className="muted">
           {product.category} · Edition {product.edition}
         </text>
-        <PriceTag cents={sku.priceCents} wasCents={sku === skus[0] ? product.wasCents : null} />
+        <PriceTag cents={sku.priceCents} wasCents={originalPrice(product, sku)} />
         <text className="field">Print size</text>
         <SkuPicker
           skus={skus}

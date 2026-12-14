@@ -57,7 +57,7 @@ export function Bag({
   return (
     <scroll-view className="feed" scroll-orientation="vertical">
       <view className="panel">
-        <view accessibility-role="button" className="linkButton" bindtap={onBack}>
+        <view accessibility-element={true} accessibility-traits="button" className="linkButton" bindtap={onBack}>
           <text className="link">← Catalogue</text>
         </view>
         <text className="pageTitle">Your bag</text>
@@ -71,7 +71,7 @@ export function Bag({
                 Ed. {line.product.edition} · {line.sku.size} · Qty {line.quantity}
               </text>
               <view
-                accessibility-role="button"
+                accessibility-element={true} accessibility-traits="button"
                 className="linkButton"
                 bindtap={() => onRemove(line)}
               >

@@ -36,3 +36,17 @@ test('keeps sold-out sizes disabled and prices the chosen quantity', async ({ pa
   await page.getByText('Add to bag · $56.00').tap()
   await expect(page.getByText('Ed. 1 · A4 · Qty 2')).toBeVisible()
 })
+
+test('labels the catalogue price and displays the selected size’s own original price', async ({ page }) => {
+  await page.goto('/')
+  const card = page.locator('.card').filter({ hasText: 'The Great Wave' }).first()
+  await expect(card.getByText('A5 print', { exact: true })).toBeVisible()
+  await expect(card.getByText('$18.00', { exact: true })).toBeVisible()
+  await expect(card.getByText('$24.00', { exact: true })).toBeVisible()
+  await card.getByText('The Great Wave', { exact: true }).tap()
+  await expect(page.getByText('Print size', { exact: true })).toBeVisible()
+  await page.getByText('A4', { exact: true }).tap()
+  await expect(page.getByText('$28.00', { exact: true })).toBeVisible()
+  await expect(page.getByText('$34.00', { exact: true })).toBeVisible()
+  await expect(page.getByText('$24.00', { exact: true })).toHaveCount(0)
+})

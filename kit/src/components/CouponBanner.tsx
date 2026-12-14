@@ -15,7 +15,7 @@ export function CouponBanner({
       <text className="regular">Take $10 off a bag of $25 or more.</text>
       <view
         className="linkButton"
-        accessibility-role="button"
+        accessibility-element={true} accessibility-traits="button"
         bindtap={() => {
           if (!busy && !applied) onApply()
         }}

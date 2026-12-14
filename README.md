@@ -19,7 +19,7 @@ Try opening **The Great Wave**. One A5 print costs $18. Add it to your bag and a
 
 ## Components and data
 
-The eight [components](kit/src/components/index.ts) are ProductCard, PriceTag, DiscountBadge, StockBadge, SkuPicker, QuantityStepper, AddToCartButton, and CouponBanner. Their [theme tokens](kit/src/tokens.ts) are shared across the storefront.
+The eight [components](kit/src/components/index.ts) are ProductCard, PriceTag, DiscountBadge, StockBadge, SkuPicker, QuantityStepper, AddToCartButton, and CouponBanner. Their [theme tokens](kit/src/App.css) are shared across the storefront.
 
 The [Express API](api/src/app.ts) serves eight artworks across 125 mock editions each, giving the two-column Lynx list 1,000 distinct catalog entries. Prices and stock are simulated. Each size has its own price and stock, and bag quantities respect that stock.
 
@@ -31,15 +31,23 @@ The [Express API](api/src/app.ts) serves eight artworks across 125 mock editions
 
 ## Native preview
 
-Start `npm start -w api` if the API is not already running. In a second terminal, run the command for your target and open the native bundle URL printed by Rspeedy in Lynx Explorer.
+From the repository root, run `npm start -w api` once (the web command `npm run dev` already starts it). The API binds to `0.0.0.0:4000`. Start a native target in another terminal. Each target has its own bundle port and build directory so the web watcher and native servers can run together.
 
-| Target | Command |
-| --- | --- |
-| iOS Simulator | `npm run dev -w kit -- --environment lynx` |
-| Android emulator | `CARTKIT_API_URL=http://10.0.2.2:4000 npm run dev -w kit -- --environment lynx` |
-| Phone on the same Wi-Fi | Set `CARTKIT_API_URL` to `http://YOUR_COMPUTER_LAN_IP:4000` before running `npm run dev -w kit -- --environment lynx`. Open the bundle using the computer's LAN address. |
+| Target | Start command | Paste into Explorer | API inside the bundle |
+| --- | --- | --- | --- |
+| iOS Simulator | `npm run explorer:ios` | `http://localhost:3100/main.lynx.bundle` | `http://localhost:4000` |
+| Android Studio emulator | `npm run explorer:android` | `http://10.0.2.2:3101/main.lynx.bundle` | `http://10.0.2.2:4000` |
+| Physical phone | `CARTKIT_API_URL="http://$(ipconfig getifaddr en0):4000" npm run explorer:phone` | `http://YOUR_MAC_LAN_IP:3102/main.lynx.bundle` | Your supplied API URL |
 
-If Rspeedy prints 0.0.0.0 as the bundle host, replace it with localhost in iOS Simulator, 10.0.2.2 in the Android emulator, or the computer’s LAN address on a phone. Keep the printed port and bundle path. The API URL is set at build time. Explorer installation and platform-specific steps are in the [Lynx quick start](https://lynxjs.org/guide/start/quick-start).
+**Where to change it.** Set `CARTKIT_API_URL` in the shell starting the native server. You may substitute your Mac’s numeric LAN address directly if Wi-Fi uses a different interface. Restart that server and reload Explorer after a change. Edit the `targets` map in [kit/lynx.config.ts](kit/lynx.config.ts) for persistent simulator defaults. Web defaults to `http://localhost:4000` and accepts `CARTKIT_WEB_API_URL`.
+
+**iOS Simulator.** Install an iOS runtime in Xcode Settings → Components and boot an iPhone in Simulator. Download the simulator archive matching your Mac from the [official Explorer quick start](https://lynxjs.org/guide/start/quick-start), extract the app as instructed there, and drag the app onto the booted simulator. Open Lynx Explorer, paste the simulator bundle URL into **Enter Card URL**, and choose **Go**.
+
+**Android device.** Install the Android Explorer APK linked from the same quick start. Connect the device and Mac to a network that allows traffic between them. Open `http://YOUR_MAC_LAN_IP:4000/products` in the device browser to verify API access. Open Explorer, paste the physical-phone bundle URL into **Enter Card URL**, and choose **Go**. For the Android Studio emulator, use its row above. Once loaded, open a print and add it to the bag to check images, taps and API data together.
+
+**Native compatibility review.** The local Lynx reference covers the shared UI’s `view`, `text`, `image` (src and aspectFit/aspectFill), vertical `scroll-view`, waterfall `list` (span count, lower threshold and scrolltolower event), and `list-item` (item key and full span). It also covers className, inline style, React keys, bindtap, accessibility elements/labels/traits, root.render, useState/useRef/useEffect, and background-thread fetch with JSON requests and responses. The development hot-reload call is guarded. Browser DOM setup lives in the web host.
+
+The catalogue formats its count without Intl. Tappable buttons explicitly declare native accessibility elements and button traits. Check VoiceOver/TalkBack announcements, waterfall recycling, smaller-screen layout and font rendering in Explorer. The stylesheet uses viewport units, calc, media queries, CSS variables and embedded TrueType fonts; actual fonts and measurements depend on the host. Fetch and network images require a reachable API and host permission for local HTTP.
 
 ## Verification
 
