@@ -1,0 +1,27 @@
+{
+  "name": "cartkit",
+  "private": true,
+  "type": "module",
+  "workspaces": [
+    "kit",
+    "api",
+    "web-host"
+  ],
+  "scripts": {
+    "dev": "npm run build -w kit && concurrently -k -n api,kit,web \"npm start -w api\" \"npm run watch -w kit\" \"npm run dev -w web-host\"",
+    "build": "npm run build -w kit && npm run build -w web-host",
+    "test": "npm test -w api && npm test -w kit",
+    "typecheck": "tsc -p kit/src && tsc -p api && tsc -p web-host",
+    "test:e2e": "playwright test"
+  },
+  "engines": {
+    "node": ">=24.0.0"
+  },
+  "devDependencies": {
+    "@playwright/test": "^1.57.0",
+    "@types/node": "^22.0.0",
+    "concurrently": "^9.2.1",
+    "typescript": "~5.9.3",
+    "vitest": "^3.2.4"
+  }
+}

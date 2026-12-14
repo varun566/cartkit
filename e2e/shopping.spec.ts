@@ -1,0 +1,38 @@
+import { test, expect } from '@playwright/test'
+
+test('rejects an under-minimum bag, then discounts an eligible bag', async ({ page }) => {
+  await page.goto('/')
+  await page.getByText('The Great Wave', { exact: true }).first().tap()
+  await page.getByText('Add to bag · $18.00').tap()
+  await page.getByText('Apply coupon').tap()
+  await expect(page.getByText('Spend $25 to use this coupon.')).toBeVisible()
+  await page.getByText('← Catalogue').tap()
+  await page.getByText('The Great Wave', { exact: true }).first().tap()
+  await page.getByText('Add to bag · $18.00').tap()
+  await page.getByText('Apply coupon').tap()
+  await expect(page.getByText('Coupon applied')).toBeVisible()
+  await expect(page.getByText('$26.00', { exact: true })).toBeVisible()
+  await page.getByText('← Catalogue').tap()
+  await page.getByText('Bag (2)', { exact: true }).tap()
+  await expect(page.getByText('Coupon applied')).toBeVisible()
+  await page.getByText('Remove', { exact: true }).tap()
+  await expect(page.getByText('Your bag is empty.')).toBeVisible()
+})
+test('filters editions by subject', async ({ page }) => {
+  await page.goto('/')
+  await page.getByText('Birds & flowers', { exact: true }).tap()
+  await expect(page.getByText('375 editions')).toBeVisible()
+  await expect(page.getByText('Kingfisher and Irises', { exact: true }).first()).toBeVisible()
+  await expect(page.getByText('The Great Wave', { exact: true })).toHaveCount(0)
+})
+
+test('keeps sold-out sizes disabled and prices the chosen quantity', async ({ page }) => {
+  await page.goto('/')
+  await page.getByText('The Great Wave', { exact: true }).first().tap()
+  await page.getByText('A3', { exact: true }).tap()
+  await expect(page.getByText('Add to bag · $18.00')).toBeVisible()
+  await page.getByText('A4', { exact: true }).tap()
+  await page.getByText('+', { exact: true }).tap()
+  await page.getByText('Add to bag · $56.00').tap()
+  await expect(page.getByText('Ed. 1 · A4 · Qty 2')).toBeVisible()
+})

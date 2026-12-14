@@ -1,0 +1,24 @@
+{
+  "name": "kit",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "build": "rspeedy build",
+    "watch": "rspeedy build --watch",
+    "dev": "rspeedy dev",
+    "test": "vitest run"
+  },
+  "dependencies": {
+    "@lynx-js/react": "^0.130.0"
+  },
+  "devDependencies": {
+    "@lynx-js/qrcode-rsbuild-plugin": "^0.7.3",
+    "@lynx-js/react-rsbuild-plugin": "^0.22.7",
+    "@lynx-js/rspeedy": "^0.19.3",
+    "@lynx-js/types": "^4.1.0",
+    "@testing-library/dom": "^10.4.1",
+    "@types/react": "^19.2.0",
+    "@vitest/coverage-v8": "^3.2.7",
+    "jsdom": "^26.1.0"
+  }
+}

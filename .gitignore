@@ -1,0 +1,21 @@
+# Local
+docs/lynx-llms-full.txt
+.DS_Store
+*.local
+*.log*
+*.log
+
+# Dist
+node_modules
+dist/
+
+# IDE
+.vscode/*
+!.vscode/extensions.json
+.idea
+
+# TypeScript
+*.tsbuildinfo
+test-results/
+playwright-report/
+coverage/

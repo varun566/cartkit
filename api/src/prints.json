@@ -1,0 +1,58 @@
+[
+  {
+    "id": 45434,
+    "title": "The Great Wave",
+    "artist": "Katsushika Hokusai",
+    "date": "ca. 1830–32",
+    "category": "Landscape"
+  },
+  {
+    "id": 55736,
+    "title": "South Wind, Clear Sky",
+    "artist": "Katsushika Hokusai",
+    "date": "ca. 1830–32",
+    "category": "Landscape"
+  },
+  {
+    "id": 56943,
+    "title": "Kingfisher and Irises",
+    "artist": "Utagawa Hiroshige",
+    "date": "1832–34",
+    "category": "Birds & flowers"
+  },
+  {
+    "id": 55735,
+    "title": "Ejiri in Suruga Province",
+    "artist": "Katsushika Hokusai",
+    "date": "ca. 1830–32",
+    "category": "Landscape"
+  },
+  {
+    "id": 56941,
+    "title": "Bird and Wisteria",
+    "artist": "Utagawa Hiroshige",
+    "date": "ca. 1835",
+    "category": "Birds & flowers"
+  },
+  {
+    "id": 55733,
+    "title": "Jūmantsubo Plain",
+    "artist": "Utagawa Hiroshige",
+    "date": "1856",
+    "category": "Landscape"
+  },
+  {
+    "id": 56942,
+    "title": "Warbler on a Plum Branch",
+    "artist": "Utagawa Hiroshige",
+    "date": "ca. 1835",
+    "category": "Birds & flowers"
+  },
+  {
+    "id": 55737,
+    "title": "Shichirigahama",
+    "artist": "Katsushika Hokusai",
+    "date": "ca. 1830–32",
+    "category": "Landscape"
+  }
+]

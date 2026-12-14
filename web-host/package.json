@@ -1,0 +1,16 @@
+{
+  "name": "web-host",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "rsbuild dev",
+    "build": "rsbuild build"
+  },
+  "dependencies": {
+    "@lynx-js/lynx-core": "^0.1.4",
+    "@lynx-js/web-core": "^0.29.0"
+  },
+  "devDependencies": {
+    "@rsbuild/core": "^2.3.10"
+  }
+}
