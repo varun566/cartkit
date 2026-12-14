@@ -2,6 +2,8 @@
 docs/lynx-llms-full.txt
 .DS_Store
 *.local
+.env
+.env.*
 *.log*
 *.log
 

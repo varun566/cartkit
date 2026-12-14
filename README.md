@@ -2,6 +2,18 @@
 
 CartKit is a ReactLynx and TypeScript component kit for shopping pages. The first demo, **Print Room**, lets you browse Japanese woodblock prints, choose a print size and quantity, and apply a coupon to a bag. The native and web bundles share the same storefront code.
 
+## Architecture
+
+| Directory | Responsibility |
+| --- | --- |
+| [kit](kit/src) | ReactLynx renders the catalogue, product detail and bag. Rspeedy compiles this UI into native and web bundles. |
+| [api](api/src) | Express serves cursor-paginated editions and bundled artwork, validates coupons and returns discounts in integer cents. |
+| [shared](shared/commerce.ts) | The API and storefront share product, SKU and page types, plus the rule for looking up a size’s original price. |
+| [web-host](web-host) | A browser page embeds the web bundle in a Lynx view. Lynx Explorer loads the native bundle directly on mobile. |
+| [e2e](e2e) | Playwright drives the web host against the running Express API. |
+
+The catalogue requests another page as the reader scrolls. On the product screen, the selected SKU supplies the price and available quantity. The storefront keeps bag contents in memory and sends the subtotal to the API when the shopper applies a coupon.
+
 ## Run the storefront
 
 Use Node 24. From the repository root:
@@ -45,10 +57,6 @@ From the repository root, run `npm start -w api` once (the web command `npm run 
 
 **Android device.** Install the Android Explorer APK linked from the same quick start. Connect the device and Mac to a network that allows traffic between them. Open `http://YOUR_MAC_LAN_IP:4000/products` in the device browser to verify API access. Open Explorer, paste the physical-phone bundle URL into **Enter Card URL**, and choose **Go**. For the Android Studio emulator, use its row above. Once loaded, open a print and add it to the bag to check images, taps and API data together.
 
-**Native compatibility review.** The local Lynx reference covers the shared UI’s `view`, `text`, `image` (src and aspectFit/aspectFill), vertical `scroll-view`, waterfall `list` (span count, lower threshold and scrolltolower event), and `list-item` (item key and full span). It also covers className, inline style, React keys, bindtap, accessibility elements/labels/traits, root.render, useState/useRef/useEffect, and background-thread fetch with JSON requests and responses. The development hot-reload call is guarded. Browser DOM setup lives in the web host.
-
-The catalogue formats its count without Intl. Tappable buttons explicitly declare native accessibility elements and button traits. Check VoiceOver/TalkBack announcements, waterfall recycling, smaller-screen layout and font rendering in Explorer. The stylesheet uses viewport units, calc, media queries, CSS variables and embedded TrueType fonts; actual fonts and measurements depend on the host. Fetch and network images require a reachable API and host permission for local HTTP.
-
 ## Verification
 
 ```sh
@@ -60,18 +68,23 @@ npx playwright install chromium
 npm run test:e2e
 ```
 
-| Local check | Measured result |
-| --- | --- |
-| ReactLynx component tests | 12 passed |
-| Express API tests with Supertest | 16 passed |
-| Chromium shopping flows with Playwright | 3 passed |
-| Line coverage across the eight component files | 98.29% |
+| Test layer | Passed | Line coverage | Function coverage |
+| --- | ---: | ---: | ---: |
+| ReactLynx components · Vitest | 12 | 98.34% | 92.85% |
+| Express API · Vitest and Supertest | 16 | 96.87% | 100% |
+| Chromium shopping flows · Playwright | 4 | Unmeasured | Unmeasured |
+
+These results were measured locally on Node 24 from a clean checkout. The Playwright suite checks catalogue filtering, stock and quantity rules, coupon eligibility, and size-specific sale prices.
 
 The [CI workflow](.github/workflows/ci.yml) runs these checks and enforces 90% line coverage on the reusable components. App screens and the API are outside that coverage figure. The web host loads the compiled Lynx bundle in a real browser for integration tests.
 
 The API coverage report includes the route handlers and catalog data. Its only explicit file exclusion is `api/src/server.ts`, which opens the listening port. Supertest imports the Express app directly. The API uses syntax-aware V8 coverage so anonymous route and array callbacks are counted as functions.
 
-The native bundle builds locally. iOS and Android runtime checks, the real-device frame-time benchmark, and the remaining twelve planned components are pending.
+## Status
+
+**Done.** The eight shopping components, mock commerce API, web host, and Explorer launch commands are implemented. The storefront has run on the web and in iOS Simulator. The selected controls, screen gutters and per-size sale prices have been checked on both. The workflow’s install, type checks, tests and builds passed in a clean local checkout.
+
+**Pending.** Verify rendering and interactions in Android Explorer, measure Android frame times on a physical device, and build the remaining twelve planned kit components. The first hosted GitHub Actions run is pending publication.
 
 ## Security
 
@@ -80,3 +93,7 @@ The remaining npm audit advisories are in development-only build and test tools.
 ## Artwork and type
 
 The eight public-domain artwork images come from The Metropolitan Museum of Art's Open Access collection. Each numeric JPEG filename is its Met object ID. For example, 45434 is [Under the Wave off Kanagawa](https://www.metmuseum.org/art/collection/search/45434) and 55736 is [South Wind, Clear Sky](https://www.metmuseum.org/art/collection/search/55736). The [catalog fixtures](api/src/prints.json) list the titles, artists, dates, and IDs used in the demo. Instrument Serif and DM Sans are distributed under their [bundled licenses](kit/src/fonts).
+
+## License
+
+CartKit source code is available under the [MIT License](LICENSE). The bundled fonts retain their own licenses, and the museum images are public domain.
