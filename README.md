@@ -65,6 +65,10 @@ The API coverage report includes the route handlers and catalog data. Its only e
 
 The native bundle builds locally. iOS and Android runtime checks, the real-device frame-time benchmark, and the remaining twelve planned components are pending.
 
+## Security
+
+The remaining npm audit advisories are in development-only build and test tools. On the current lockfile, `npm audit --omit=dev` reported `found 0 vulnerabilities` for runtime dependencies. Run that command again after dependency changes.
+
 ## Artwork and type
 
 The eight public-domain artwork images come from The Metropolitan Museum of Art's Open Access collection. Each numeric JPEG filename is its Met object ID. For example, 45434 is [Under the Wave off Kanagawa](https://www.metmuseum.org/art/collection/search/45434) and 55736 is [South Wind, Clear Sky](https://www.metmuseum.org/art/collection/search/55736). The [catalog fixtures](api/src/prints.json) list the titles, artists, dates, and IDs used in the demo. Instrument Serif and DM Sans are distributed under their [bundled licenses](kit/src/fonts).
